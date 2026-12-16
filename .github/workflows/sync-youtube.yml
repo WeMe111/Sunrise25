@@ -1,0 +1,32 @@
+name: Sync YouTube Videos
+
+on:
+  schedule:
+    - cron: '40 */3 * * *' # 3시간마다
+  workflow_dispatch: # 수동 실행도 가능
+
+permissions:
+  contents: write
+
+concurrency: sync-youtube
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch new class videos
+        run: python3 tool/sync_youtube.py
+
+      - name: Commit when something changed
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add web/videos.json
+          git add -f build/web/videos.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Update: 꿈땅tv 수업 영상 목록 갱신 [skip ci]"
+          git pull --rebase
+          git push

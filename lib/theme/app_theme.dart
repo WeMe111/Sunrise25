@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Primary - Premium dark
-  static const Color primary = Color(0xFF1B2838);
-  static const Color primaryDark = Color(0xFF111927);
-  static const Color primaryLight = Color(0xFF2C3E50);
+  // 단체복에서 가져온 색
+  static const Color yellow = Color(0xFFFFC91F);
+  static const Color orange = Color(0xFFF6852B);
+  static const Color purple = Color(0xFF57298F);
+  static const Color green = Color(0xFF8ACB45);
+  static const Color blue = Color(0xFF1B4B9B);
+  static const Color ink = Color(0xFF1A1A1A);
 
-  // Secondary - Emerald green (premium)
-  static const Color secondary = Color(0xFF10B981);
-  static const Color secondaryLight = Color(0xFF6EE7B7);
-  static const Color secondaryDark = Color(0xFF059669);
-
-  // Accent - Indigo (luxurious)
-  static const Color accent = Color(0xFF6366F1);
-  static const Color accentLight = Color(0xFFA5B4FC);
-  static const Color accentWarm = Color(0xFFF59E0B);
+  static const Color primary = ink;
+  static const Color secondary = blue;
+  static const Color secondaryDark = Color(0xFF153B7A);
+  static const Color accent = purple;
 
   // Semantic
   static const Color success = Color(0xFF10B981);
@@ -23,12 +21,12 @@ class AppColors {
   static const Color info = Color(0xFF3B82F6);
 
   // Neutral
-  static const Color textPrimary = Color(0xFF0F172A);
-  static const Color textSecondary = Color(0xFF475569);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color border = Color(0xFFE2E8F0);
-  static const Color divider = Color(0xFFF1F5F9);
-  static const Color background = Color(0xFFF8FAFC);
+  static const Color textPrimary = Color(0xFF1A1A1A);
+  static const Color textSecondary = Color(0xFF4A4A4A);
+  static const Color textMuted = Color(0xFF6B6B6B);
+  static const Color border = Color(0xFFD9D9D9);
+  static const Color divider = Color(0xFFECECEC);
+  static const Color background = Color(0xFFF6F6F6);
   static const Color surface = Colors.white;
 
   // Category
@@ -63,7 +61,7 @@ class AppTheme {
           secondary: AppColors.secondary,
         ),
         useMaterial3: true,
-        fontFamily: 'Pretendard',
+        fontFamily: 'OnGothic',
         scaffoldBackgroundColor: AppColors.background,
       );
 }
