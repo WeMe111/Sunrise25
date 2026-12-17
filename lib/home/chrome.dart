@@ -157,6 +157,9 @@ class SiteFooter extends StatelessWidget {
   final VoidCallback onBlog;
   final VoidCallback onTaxOffice;
 
+  /// 검색에서도 들어올 수 있는 소개 페이지(web/ 아래 HTML)를 연다.
+  final ValueChanged<String> onPage;
+
   const SiteFooter({
     super.key,
     required this.user,
@@ -165,6 +168,7 @@ class SiteFooter extends StatelessWidget {
     required this.onLogout,
     required this.onBlog,
     required this.onTaxOffice,
+    required this.onPage,
   });
 
   @override
@@ -189,6 +193,9 @@ class SiteFooter extends StatelessWidget {
         bottom: 36,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 28, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            link('협회 안내', () => onPage('/association')),
+            link('꿈땅 안내', () => onPage('/ggumdang')),
+            link('인천개항', () => onPage('/gaehang')),
             link('블로그', onBlog),
             link('국세청', onTaxOffice),
             if (user == null) ...[

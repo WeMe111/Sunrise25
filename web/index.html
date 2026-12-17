@@ -18,7 +18,16 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="인천 제물포구에서 성인 장애인 평생교육원 ‘꿈 땅’과 직업현장훈련, 체육 교실을 운영하는 사단법인입니다.">
+  <meta name="description" content="(사)인천장애인능력개발협회(인장협)입니다. 인천 제물포구에서 성인 장애인평생교육시설 꿈땅과 직업현장훈련, 사회적기업 인천개항을 운영합니다.">
+  <link rel="canonical" href="https://sunrise-incheon.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="인천장애인능력개발협회">
+  <meta property="og:title" content="인천장애인능력개발협회 | 장애인평생교육시설 꿈땅, 인천개항">
+  <meta property="og:description" content="(사)인천장애인능력개발협회(인장협)입니다. 인천 제물포구에서 성인 장애인평생교육시설 꿈땅과 직업현장훈련, 사회적기업 인천개항을 운영합니다.">
+  <meta property="og:url" content="https://sunrise-incheon.vercel.app/">
+  <meta property="og:image" content="https://sunrise-incheon.vercel.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="naver-site-verification" content="f1e4a1c53a1a5335d76e732ece4c9f56872584aa" />
 
   <!-- iOS meta tags & icons -->
@@ -30,10 +39,32 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>인천장애인능력개발협회</title>
+  <title>인천장애인능력개발협회 | 장애인평생교육시설 꿈땅, 인천개항</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NGO", "@id": "https://sunrise-incheon.vercel.app/#org", "name": "(사)인천장애인능력개발협회", "alternateName": ["인천장애인능력개발협회", "사단법인 인천장애인능력개발협회", "인장협"], "url": "https://sunrise-incheon.vercel.app/", "logo": "https://sunrise-incheon.vercel.app/assets/assets/images/symbol.png", "telephone": "+82-10-9114-5923", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "인천광역시", "addressLocality": "제물포구", "streetAddress": "월미문화로 95, 3층"}, "foundingDate": "2010", "sameAs": ["https://blog.naver.com/icaofd", "https://www.instagram.com/ggumdang/", "https://www.youtube.com/@%EA%BF%88%EB%95%85tv"]}, {"@type": "WebSite", "@id": "https://sunrise-incheon.vercel.app/#site", "name": "인천장애인능력개발협회", "alternateName": ["인장협", "꿈땅"], "url": "https://sunrise-incheon.vercel.app/", "publisher": {"@id": "https://sunrise-incheon.vercel.app/#org"}}, {"@type": "EducationalOrganization", "@id": "https://sunrise-incheon.vercel.app/ggumdang#org", "name": "장애인평생교육시설 꿈땅", "alternateName": ["꿈땅", "꿈 땅", "성인장애인 평생교육원 꿈땅"], "url": "https://sunrise-incheon.vercel.app/ggumdang", "telephone": "+82-10-9114-5923", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "인천광역시", "addressLocality": "제물포구", "streetAddress": "월미문화로 95, 3층"}, "parentOrganization": {"@id": "https://sunrise-incheon.vercel.app/#org"}}, {"@type": "Organization", "@id": "https://sunrise-incheon.vercel.app/gaehang#org", "name": "인천개항", "alternateName": ["사회적기업 인천개항", "개항장사랑방"], "url": "https://sunrise-incheon.vercel.app/gaehang", "parentOrganization": {"@id": "https://sunrise-incheon.vercel.app/#org"}}]}</script>
+  <style>
+    /* 앱이 그려지기 전에 먼저 보이는 글. 앱이 뜨면 그 아래에 가려진다. */
+    body { margin: 0; background: #fff; }
+    #intro { max-width: 680px; margin: 0 auto; padding: 12vh 24px 40px; font: 18px/1.7 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; color: #1a1a1a; word-break: keep-all; }
+    #intro h1 { font-size: 30px; line-height: 1.35; margin: 0 0 16px; }
+    #intro a { color: #1b4b9b; }
+  </style>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <main id="intro">
+    <h1>(사)인천장애인능력개발협회</h1>
+    <p>인천 제물포구에서 장애인의 배움과 일자리를 돕는 사단법인입니다. 줄여서 ‘인장협’이라고 부릅니다.</p>
+    <ul>
+      <li><a href="/association">협회 소개</a></li>
+      <li><a href="/ggumdang">장애인평생교육시설 꿈땅, 2026년 시간표</a></li>
+      <li><a href="/gaehang">사회적기업 인천개항</a></li>
+    </ul>
+    <p>인천 제물포구 월미문화로 95, 3층<br>전화 <a href="tel:010-9114-5923">010-9114-5923</a></p>
+  </main>
+  <script>
+    // 가려진 글에 키보드 초점이 가지 않게 한다.
+    addEventListener('flutter-first-frame', function () { document.getElementById('intro').inert = true; });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

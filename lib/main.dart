@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '인천장애인능력개발협회',
+      title: '인천장애인능력개발협회 | 장애인평생교육시설 꿈땅, 인천개항', // web/index.html의 제목과 같아야 검색 결과에 그대로 나온다.
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
       home: const LandingPage(),
@@ -263,6 +263,7 @@ class _LandingPageState extends State<LandingPage> {
                       setState(() { _isLoggedIn = false; _loggedInUser = ''; });
                     },
                     onBlog: () => openUrl('https://blog.naver.com/icaofd'),
+                    onPage: (path) => launchUrl(Uri.base.resolve(path), webOnlyWindowName: '_self'),
                     onTaxOffice: () => openUrl('https://www.nts.go.kr/'),
                   ),
                 ],

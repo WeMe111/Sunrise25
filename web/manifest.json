@@ -1,11 +1,11 @@
 {
-    "name": "sunrise",
-    "short_name": "sunrise",
+    "name": "인천장애인능력개발협회",
+    "short_name": "꿈땅",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FFC91F",
+    "description": "(사)인천장애인능력개발협회(인장협)입니다. 인천 제물포구에서 성인 장애인평생교육시설 꿈땅과 직업현장훈련, 사회적기업 인천개항을 운영합니다.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
