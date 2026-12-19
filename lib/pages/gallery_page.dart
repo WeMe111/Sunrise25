@@ -59,7 +59,7 @@ class _GalleryPageState extends State<GalleryPage> {
             top: narrow ? 36 : 64,
             child: const Align(
               alignment: Alignment.centerLeft,
-              child: PageTitle('활동갤러리', lead: '꿈땅 수업을 영상으로 보여드립니다. 아래 필름에서 보고 싶은 수업을 고르세요.', color: Colors.white),
+              child: PageTitle('활동갤러리', lead: '꿈땅의 수업과 활동을 영상으로 보여드립니다. 아래 필름에서 보고 싶은 영상을 고르세요.', color: Colors.white),
             ),
           ),
           if (widget.videos.isNotEmpty) ...[

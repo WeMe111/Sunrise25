@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch new class videos
+      - name: Fetch new videos
         run: python3 tool/sync_youtube.py
 
       - name: Commit when something changed
@@ -27,6 +27,6 @@ jobs:
           git add web/videos.json
           git add -f build/web/videos.json
           git diff --staged --quiet && exit 0
-          git commit -m "Update: 꿈땅tv 수업 영상 목록 갱신 [skip ci]"
+          git commit -m "Update: 꿈땅tv 영상 목록 갱신 [skip ci]"
           git pull --rebase
           git push

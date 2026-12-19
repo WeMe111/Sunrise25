@@ -49,7 +49,7 @@ class SectionHeading extends StatelessWidget {
 
 const _soft = AppColors.textSecondary;
 
-// ───────────────────────── 수업 영상 ─────────────────────────
+// ───────────────────────── 꿈땅tv 영상 ─────────────────────────
 
 /// 자동으로 갱신되는 목록을 읽는다. 주소 뒤에 시각을 붙여 브라우저에 저장된 옛 목록을 피한다.
 Future<List<dynamic>> _loadList(String path) async {
@@ -108,7 +108,7 @@ class VideosSection extends StatelessWidget {
             spacing: 32,
             runSpacing: 4,
             children: [
-              const SectionHeading('요즘 꿈땅 수업'),
+              const SectionHeading('요즘 꿈땅 소식'),
               Wrap(spacing: 28, children: [
                 TextLink('유튜브에서 영상 더 보기', onTap: () => onOpen('https://www.youtube.com/@%EA%BF%88%EB%95%85tv')),
                 TextLink('인스타그램에서 사진 보기', onTap: () => onOpen('https://www.instagram.com/ggumdang/')),

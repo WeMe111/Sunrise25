@@ -1,4 +1,4 @@
-"""꿈땅tv에 새로 올라온 수업 영상을 web/videos.json 맨 앞에 더한다.
+"""꿈땅tv에 새로 올라온 영상을 web/videos.json 맨 앞에 더한다. 쇼츠는 세로 화면이라 뺀다.
 
 유튜브가 공개하는 채널 피드(최근 15개)를 쓰므로 API 키가 필요 없다.
 피드는 가끔 오류를 내므로 몇 번 다시 시도하고, 그래도 안 되면 기존 목록을 그대로 둔다.
@@ -16,8 +16,6 @@ from pathlib import Path
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCKDa_wyGnDGIi0hWtKS1O_A"
 NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
 COUNT = 24
-CLASS = re.compile(r"교실|수업|문해|스포츠|체조|체험|요리|치료|산책")
-NOT_CLASS = re.compile(r"선교|여행|연수|투어|나들이|코레일|자원봉사|사역|#shorts", re.I)
 SOURCE = Path("web/videos.json")
 BUILT = Path("build/web/videos.json")
 
@@ -43,12 +41,12 @@ def clean_title(title):
     return re.sub(r"^[^0-9A-Za-z가-힣'\"(\[]+", "", title).strip()
 
 
-def class_videos(feed):
+def feed_videos(feed):
     videos = []
     for entry in ET.fromstring(feed).findall("a:entry", NS):
         title = entry.find("a:title", NS).text or ""
         link = entry.find("a:link", NS).get("href")
-        if "/shorts/" in link or not CLASS.search(title) or NOT_CLASS.search(title):
+        if "/shorts/" in link or "#shorts" in title.lower():
             continue
         videos.append({"id": entry.find("y:videoId", NS).text, "title": clean_title(title)})
     return videos
@@ -67,14 +65,14 @@ def available(video_id):
 
 
 def merge(existing, latest):
-    titles = {v["id"]: v["title"] for v in latest}
-    known = {v["id"] for v in existing}
-    kept = [v | {"title": titles.get(v["id"], v["title"])} for v in existing]
-    return [v for v in latest if v["id"] not in known] + kept
+    """피드에 있는 영상을 올린 순서(최신 먼저)대로 앞에 두고, 피드에서 밀려난 영상은 그 뒤에 남긴다."""
+    known = {v["id"]: v for v in existing}
+    recent = {v["id"] for v in latest}
+    return [known.get(v["id"], {}) | v for v in latest] + [v for v in existing if v["id"] not in recent]
 
 
 def main():
-    videos = merge(json.loads(SOURCE.read_text(encoding="utf-8")), class_videos(fetch_feed()))
+    videos = merge(json.loads(SOURCE.read_text(encoding="utf-8")), feed_videos(fetch_feed()))
     videos = [v for v in videos[:COUNT] if available(v["id"])]
     if not videos:
         sys.exit("::error::보여줄 영상이 없어 기존 목록을 유지합니다.")
