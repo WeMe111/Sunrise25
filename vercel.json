@@ -2,5 +2,6 @@
   "buildCommand": null,
   "outputDirectory": "build/web",
   "installCommand": null,
-  "framework": null
+  "framework": null,
+  "redirects": [{ "source": "/withus", "destination": "/?p=withus", "permanent": false }]
 }

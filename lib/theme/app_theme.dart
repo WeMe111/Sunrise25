@@ -9,6 +9,9 @@ class AppColors {
   static const Color blue = Color(0xFF1B4B9B);
   static const Color ink = Color(0xFF1A1A1A);
 
+  /// 2026 With-us 사업 리플렛의 청록.
+  static const Color teal = Color(0xFF0E6A5B);
+
   static const Color primary = ink;
   static const Color secondary = blue;
   static const Color secondaryDark = Color(0xFF153B7A);

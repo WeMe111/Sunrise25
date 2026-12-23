@@ -22,7 +22,7 @@ class _NoticePageState extends State<NoticePage> {
   int? _picked;
 
   // 해가 바뀌어도 같은 연도는 같은 색을 쓴다.
-  static Color _colorOf(int year) => menuColors[year % menuColors.length];
+  static Color _colorOf(int year) => menuColors[year % 5];
   static Color _inkOf(int year) => const [AppColors.purple, AppColors.blue].contains(_colorOf(year)) ? Colors.white : AppColors.ink;
 
   @override

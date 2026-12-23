@@ -21,6 +21,7 @@ import 'pages/gallery_page.dart';
 import 'pages/notice_page.dart';
 import 'pages/page_parts.dart';
 import 'pages/press_page.dart';
+import 'pages/withus_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,7 +56,8 @@ class LandingPage extends StatefulWidget {
 }
 
 class _LandingPageState extends State<LandingPage> {
-  int _currentPage = 0;
+  // /withus 주소(vercel.json)로 들어오면 공모사업 화면을 바로 연다.
+  int _currentPage = Uri.base.queryParameters['p'] == 'withus' ? 6 : 0;
   bool _isLoggedIn = false;
   String _loggedInUser = '';
   List<Notice> _notices = [];
@@ -119,7 +121,7 @@ class _LandingPageState extends State<LandingPage> {
 
   void _openNotice(Notice n) {
     _selectedNotice = n;
-    _navigateTo(6);
+    _navigateTo(7);
   }
 
   Widget _buildPage() {
@@ -132,25 +134,27 @@ class _LandingPageState extends State<LandingPage> {
         return GalleryPage(
           videos: _videos,
           items: _galleryItems,
-          onOpen: (g) { _selectedGallery = g; _navigateTo(7); },
+          onOpen: (g) { _selectedGallery = g; _navigateTo(8); },
           onWrite: _isAdmin ? _showWriteGalleryDialog : null,
         );
       case 4:
         return PressPage(
           releases: _pressReleases,
-          onOpen: (p) { _selectedPressRelease = p; _navigateTo(8); },
+          onOpen: (p) { _selectedPressRelease = p; _navigateTo(9); },
           onWrite: _isAdmin ? _showWritePressReleaseDialog : null,
         );
       case 5:
         return DonationPage(notices: _notices, onCall: _call, onOpen: _openNotice);
       case 6:
+        return const WithUsPage();
+      case 7:
         final n = _selectedNotice!;
         return ArticleView(
           backLabel: '공지사항 목록', onBack: () => _navigateTo(2),
           title: n.title, date: n.createdAt, author: n.author, content: n.content, fileUrls: n.fileUrls, fileNames: n.fileNames,
           onDelete: _isAdmin ? () => _deleteItem('notices', n.id, () { _navigateTo(2); _loadNotices(); }) : null,
         );
-      case 7:
+      case 8:
         final g = _selectedGallery!;
         return ArticleView(
           backLabel: '활동갤러리', onBack: () => _navigateTo(3),
@@ -171,11 +175,11 @@ class _LandingPageState extends State<LandingPage> {
     final matches = _pressReleases.where((p) => p.title.contains('해피트레인'));
     if (matches.isEmpty) return _navigateTo(4);
     _selectedPressRelease = matches.first;
-    _navigateTo(8);
+    _navigateTo(9);
   }
 
   /// 상세 화면에서도 해당 메뉴가 선택된 것으로 표시한다.
-  int get _currentMenu => switch (_currentPage) { 6 => 2, 7 => 3, 8 => 4, _ => _currentPage };
+  int get _currentMenu => switch (_currentPage) { 7 => 2, 8 => 3, 9 => 4, _ => _currentPage };
 
   Future<void> _loadNotices() async {
     try {

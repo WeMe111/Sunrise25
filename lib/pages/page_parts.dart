@@ -27,9 +27,13 @@ class PageTitle extends StatelessWidget {
           t: part(t, 0, 0.6),
           child: Semantics(
             header: true,
-            child: Text(text,
-                style: TextStyle(
-                    fontSize: narrow ? 44 : 76, height: 1.15, letterSpacing: narrow ? -1 : -2.5, fontWeight: FontWeight.w700, color: color)),
+            // 글자를 크게 해도 제목이 단어 중간에서 끊기지 않게 폭에 맞춘다.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(text,
+                  style: TextStyle(
+                      fontSize: narrow ? 44 : 76, height: 1.15, letterSpacing: narrow ? -1 : -2.5, fontWeight: FontWeight.w700, color: color)),
+            ),
           ),
         ),
         SizedBox(height: narrow ? 10 : 16),
