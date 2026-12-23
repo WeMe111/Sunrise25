@@ -25,11 +25,26 @@ import 'pages/withus_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Supabase.initialize(
-    url: SupabaseConfig.supabaseUrl,
-    anonKey: SupabaseConfig.supabaseAnonKey,
-  );
+  await Future.wait([
+    Supabase.initialize(
+      url: SupabaseConfig.supabaseUrl,
+      anonKey: SupabaseConfig.supabaseAnonKey,
+    ),
+    _loadFonts(),
+  ]);
   runApp(const MyApp());
+}
+
+// 글자가 깨져 보이지 않게 글꼴까지 받은 뒤 화면을 띄운다. 그동안은 web/index.html의 #cover가 보인다.
+Future<void> _loadFonts() async {
+  try {
+    await (FontLoader('OnGothic')
+          ..addFont(rootBundle.load('assets/fonts/KoddiUDOnGothic-Regular.woff'))
+          ..addFont(rootBundle.load('assets/fonts/KoddiUDOnGothic-Bold.woff')))
+        .load();
+  } catch (e) {
+    debugPrint('글꼴 로드 오류: $e');
+  }
 }
 
 final supabase = Supabase.instance.client;
@@ -87,23 +102,13 @@ class _LandingPageState extends State<LandingPage> {
   }
 
   Future<void> _loadDataFromSupabase() async {
-    await Future.wait([_loadNotices(), _loadGallery(), _loadPressReleases(), _loadVideos(), _loadFonts()]);
+    await Future.wait([_loadNotices(), _loadGallery(), _loadPressReleases(), _loadVideos()]);
     setState(() => _isLoading = false);
   }
 
   Future<void> _loadVideos() async {
     final videos = await ClassVideo.load();
     setState(() => _videos = videos);
-  }
-
-  // 글꼴이 3MB가 넘어 첫 화면(로딩 표시)을 막지 않도록 자료와 함께 불러온다.
-  Future<void> _loadFonts() async {
-    try {
-      await (FontLoader('OnGothic')
-            ..addFont(rootBundle.load('assets/fonts/KoddiUDOnGothic-Regular.woff'))
-            ..addFont(rootBundle.load('assets/fonts/KoddiUDOnGothic-Bold.woff')))
-          .load();
-    } catch (e) { debugPrint('글꼴 로드 오류: $e'); }
   }
 
   void _call() => launchUrl(Uri.parse('tel:010-9114-5923'));
@@ -129,7 +134,7 @@ class _LandingPageState extends State<LandingPage> {
       case 1:
         return const AboutPage();
       case 2:
-        return NoticePage(notices: _notices, onOpen: _openNotice, onWrite: _isAdmin ? _showWriteNoticeDialog : null);
+        return NoticePage(notices: _notices, loading: _isLoading, onOpen: _openNotice, onWrite: _isAdmin ? _showWriteNoticeDialog : null);
       case 3:
         return GalleryPage(
           videos: _videos,
@@ -140,6 +145,7 @@ class _LandingPageState extends State<LandingPage> {
       case 4:
         return PressPage(
           releases: _pressReleases,
+          loading: _isLoading,
           onOpen: (p) { _selectedPressRelease = p; _navigateTo(9); },
           onWrite: _isAdmin ? _showWritePressReleaseDialog : null,
         );
@@ -221,9 +227,7 @@ class _LandingPageState extends State<LandingPage> {
     return MediaQuery(
       data: _bigText ? media.copyWith(textScaler: const TextScaler.linear(1.25)) : media,
       child: Scaffold(
-      body: _isLoading
-          ? const SunriseLoader()
-          : SingleChildScrollView(
+      body: SingleChildScrollView(
               controller: _scrollController,
               child: Column(
                 children: [
@@ -248,6 +252,7 @@ class _LandingPageState extends State<LandingPage> {
                       ),
                       NoticesSection(
                         notices: _notices,
+                        loading: _isLoading,
                         onOpen: _openNotice,
                         onAll: () => _navigateTo(2),
                       ),

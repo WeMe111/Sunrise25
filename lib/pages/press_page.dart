@@ -11,9 +11,10 @@ import 'page_parts.dart';
 /// 신문에서 오려 초록 게시판에 붙인 기사들.
 class PressPage extends StatelessWidget {
   final List<PressRelease> releases;
+  final bool loading;
   final void Function(PressRelease) onOpen;
   final VoidCallback? onWrite;
-  const PressPage({super.key, required this.releases, required this.onOpen, this.onWrite});
+  const PressPage({super.key, required this.releases, required this.loading, required this.onOpen, this.onWrite});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class PressPage extends StatelessWidget {
       if (onWrite != null) ...[const SizedBox(height: 24), AdminButton(label: '보도자료 쓰기', onTap: onWrite!)],
     ]);
     final clippings = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (releases.isEmpty) const Text('등록된 보도자료가 없습니다.', style: TextStyle(fontSize: 18)),
+      if (releases.isEmpty) Text(loading ? '불러오는 중입니다.' : '등록된 보도자료가 없습니다.', style: const TextStyle(fontSize: 18)),
       for (final (i, r) in releases.indexed)
         Padding(
           padding: EdgeInsets.only(bottom: narrow ? 36 : 56),

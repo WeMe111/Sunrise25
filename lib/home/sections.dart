@@ -427,9 +427,10 @@ class _TrainPainter extends CustomPainter {
 
 class NoticesSection extends StatelessWidget {
   final List<Notice> notices;
+  final bool loading;
   final void Function(Notice) onOpen;
   final VoidCallback onAll;
-  const NoticesSection({super.key, required this.notices, required this.onOpen, required this.onAll});
+  const NoticesSection({super.key, required this.notices, required this.loading, required this.onOpen, required this.onAll});
 
   static final _year = RegExp(r'(20\d\d)\s*년\s*');
 
@@ -502,7 +503,7 @@ class NoticesSection extends StatelessWidget {
           ]),
         ),
       if (notices.isEmpty)
-        const Padding(padding: EdgeInsets.symmetric(vertical: 20), child: Text('등록된 공지사항이 없습니다.', style: TextStyle(fontSize: 18, color: _soft))),
+        Padding(padding: const EdgeInsets.symmetric(vertical: 20), child: Text(loading ? '불러오는 중입니다.' : '등록된 공지사항이 없습니다.', style: const TextStyle(fontSize: 18, color: _soft))),
     ]);
 
     return Wrapped(
@@ -625,60 +626,4 @@ class VisitSection extends StatelessWidget {
       ),
     );
   }
-}
-
-/// 자료를 불러오는 동안 초록 땅 위로 해가 오르내린다.
-class SunriseLoader extends StatefulWidget {
-  const SunriseLoader({super.key});
-
-  @override
-  State<SunriseLoader> createState() => _SunriseLoaderState();
-}
-
-class _SunriseLoaderState extends State<SunriseLoader> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 900), value: reduceMotion ? 1 : 0);
-
-  @override
-  void initState() {
-    super.initState();
-    if (!reduceMotion) _c.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ClipRect(
-            child: SizedBox(
-              width: 120,
-              height: 72,
-              child: AnimatedBuilder(
-                animation: _c,
-                builder: (_, child) => Transform.translate(
-                    offset: Offset(0, 44 - 40 * Curves.easeInOut.transform(_c.value)), child: child),
-                child: const OverflowBox(
-                  maxHeight: 80,
-                  alignment: Alignment.topCenter,
-                  child: SizedBox(
-                    width: 80,
-                    height: 80,
-                    child: DecoratedBox(decoration: BoxDecoration(color: AppColors.yellow, shape: BoxShape.circle)),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Container(
-            width: 160,
-            height: 12,
-            decoration: BoxDecoration(color: AppColors.green, borderRadius: BorderRadius.circular(6)),
-          ),
-        ]),
-      );
 }

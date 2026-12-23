@@ -7,7 +7,7 @@ import 'hero.dart';
 import 'motion.dart';
 import 'sections.dart';
 
-const menuNames = ['협회소개', '공지사항', '활동갤러리', '보도자료', '후원하기', '장애인단체육성공모사업'];
+const menuNames = ['협회소개', '공지사항', '활동갤러리', '보도자료', '후원하기', '공모사업'];
 const menuColors = [AppColors.yellow, AppColors.orange, AppColors.purple, AppColors.green, AppColors.blue, AppColors.teal];
 
 void openUrl(String url) => html.window.open(url, '_blank');
@@ -72,9 +72,6 @@ class SiteHeader extends StatelessWidget {
       ),
     );
 
-    Widget tab(int i, String name) =>
-        _MenuTab(name: name, color: menuColors[i], current: current == i + 1, onTap: () => onNavigate(i + 1));
-
     return ColoredBox(
       color: Colors.white,
       child: Column(children: [
@@ -89,18 +86,16 @@ class SiteHeader extends StatelessWidget {
         ),
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           for (final (i, name) in menuNames.indexed)
-            // 이름이 긴 메뉴는 넓은 화면에서 칸을 더 주고, 좁은 화면에서는 아래 한 줄을 통째로 쓴다.
-            if (!narrow || name.length <= 5) Expanded(flex: name.length > 5 ? 19 : 10, child: tab(i, name)),
+            Expanded(
+              child: _MenuTab(name: name, color: menuColors[i], current: current == i + 1, onTap: () => onNavigate(i + 1)),
+            ),
         ]),
-        if (narrow)
-          for (final (i, name) in menuNames.indexed)
-            if (name.length > 5) SizedBox(width: double.infinity, child: tab(i, name)),
       ]),
     );
   }
 }
 
-/// 화면 폭을 나눈 색 메뉴. 지금 보는 메뉴는 공지사항 서류철처럼 위로 솟는다.
+/// 화면 폭을 여섯으로 나눈 색 메뉴. 지금 보는 메뉴는 공지사항 서류철처럼 위로 솟는다.
 class _MenuTab extends StatelessWidget {
   final String name;
   final Color color;
@@ -111,7 +106,6 @@ class _MenuTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final narrow = isNarrow(context);
-    final long = name.length > 5;
     final ink = const [AppColors.purple, AppColors.blue, AppColors.teal].contains(color) ? Colors.white : AppColors.ink;
     return Semantics(
       selected: current,
@@ -119,7 +113,7 @@ class _MenuTab extends StatelessWidget {
         label: name,
         onTap: onTap,
         builder: (_, active) => Padding(
-          padding: EdgeInsets.only(top: narrow ? (long ? 0 : 8) : 12),
+          padding: EdgeInsets.only(top: narrow ? 8 : 12),
           child: AnimatedContainer(
             duration: Duration(milliseconds: reduceMotion ? 1 : 320),
             curve: Curves.easeOutBack,
@@ -127,13 +121,17 @@ class _MenuTab extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(4, (narrow ? 10 : 16) + (current ? 8 : active ? 4 : 0), 4, narrow ? 8 : 12),
             child: ExcludeSemantics(
               child: Column(children: [
-                FittedBox(
+                // 글자가 긴 메뉴가 줄어들어도 칸 높이는 모두 같게 둔다.
+                SizedBox(
+                  height: MediaQuery.textScalerOf(context).scale(narrow ? 20 : 25) * 1.25 * (narrow ? 2 : 1),
+                  child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
                     // 좁은 화면에서는 '협회 / 소개'처럼 두 줄로 크게 쓴다.
-                    narrow && !long ? '${name.substring(0, 2)}\n${name.substring(2)}' : name,
+                    narrow ? '${name.substring(0, 2)}\n${name.substring(2)}' : name,
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: narrow ? 20 : 25, height: 1.25, letterSpacing: -0.4, fontWeight: FontWeight.w700, color: ink),
+                  ),
                   ),
                 ),
                 const SizedBox(height: 5),

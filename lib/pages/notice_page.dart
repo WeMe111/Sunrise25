@@ -10,9 +10,10 @@ import 'page_parts.dart';
 /// 해마다 서류철이 한 권씩 꽂혀 있고, 고른 서류철이 펼쳐진다.
 class NoticePage extends StatefulWidget {
   final List<Notice> notices;
+  final bool loading;
   final void Function(Notice) onOpen;
   final VoidCallback? onWrite;
-  const NoticePage({super.key, required this.notices, required this.onOpen, this.onWrite});
+  const NoticePage({super.key, required this.notices, required this.loading, required this.onOpen, this.onWrite});
 
   @override
   State<NoticePage> createState() => _NoticePageState();
@@ -44,9 +45,9 @@ class _NoticePageState extends State<NoticePage> {
             if (widget.onWrite != null) ...[const SizedBox(height: 20), AdminButton(label: '공지 쓰기', onTap: widget.onWrite!)],
             SizedBox(height: narrow ? 12 : 20),
             if (years.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 80),
-                child: Text('등록된 공지사항이 없습니다.', style: TextStyle(fontSize: 18, color: AppColors.textSecondary)),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 80),
+                child: Text(widget.loading ? '불러오는 중입니다.' : '등록된 공지사항이 없습니다.', style: const TextStyle(fontSize: 18, color: AppColors.textSecondary)),
               )
             else
               _shelf(years, byYear, narrow),
